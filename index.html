@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroTrack — Airport Baggage Tracking System</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+<header>
+  <div class="logo">AERO<span>TRACK</span> <span class="version">v2.4</span></div>
+  <div class="header-meta">SYSTEM STATUS: <em>● ONLINE</em> &nbsp;|&nbsp; BAGS TRACKED TODAY: <em>41,293</em></div>
+</header>
+
+<nav>
+  <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+  <button class="nav-btn" data-tab="tracker">Bag Tracker</button>
+  <button class="nav-btn" data-tab="journey">Bag Journey</button>
+  <button class="nav-btn" data-tab="schema">Database Schema</button>
+  <button class="nav-btn" data-tab="transfers">Transfer Matrix</button>
+  <button class="nav-btn" data-tab="alerts">Alerts</button>
+</nav>
+
+<main>
+  <div class="panel active" id="tab-dashboard">
+    <div class="sh">Live overview</div>
+    <div class="grid-auto dashboard-stats"></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="sh">Live scan feed</div>
+        <div class="feed" id="live-feed"></div>
+      </div>
+      <div class="card">
+        <div class="sh">Alert summary</div>
+        <div id="dash-alerts"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="tab-tracker">
+    <div class="sh">Passenger bag tracker</div>
+    <div class="search-bar">
+      <input id="tag-input" placeholder="Enter bag tag — e.g. BOM12345, DEL98765, HYD44321" />
+      <button id="track-btn">TRACK →</button>
+    </div>
+    <div class="sh demo-tags">Demo tags: BOM12345 &nbsp;|&nbsp; DEL98765 &nbsp;|&nbsp; HYD44321 &nbsp;|&nbsp; BLR77889</div>
+    <div id="tracker-result"></div>
+  </div>
+
+  <div class="panel" id="tab-journey">
+    <div class="sh">End-to-end baggage lifecycle</div>
+    <div class="grid-2">
+      <div id="journey-steps"></div>
+      <div>
+        <div class="card card-info">
+          <div class="sh">Database events per step</div>
+          <div class="card-sub">Each step triggers an INSERT into <code>bag_events</code> and updates the transfer state, as shown below.</div>
+        </div>
+        <div class="card card-info">
+          <div class="sh">Misconnect logic</div>
+          <pre>IF transfer_window &lt; MCT_threshold:
+  UPDATE transfers SET status='AT_RISK'
+  INSERT INTO alerts (type='MISCONNECT_RISK')
+  NOTIFY passenger via SMS + app
+
+IF departure_time - now() &lt; 30min
+   AND status != 'CONFIRMED':
+  UPDATE transfers SET status='MISSED'
+  INSERT into alerts (type='MISCONNECT')
+  TRIGGER reroute_procedure()
+  NOTIFY ground_ops + passenger</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="tab-schema">
+    <div class="sh">Database model — core tables</div>
+    <div class="schema-grid" id="schema-tables"></div>
+    <div class="sh">Table relationships</div>
+    <div class="rel-list" id="rel-list"></div>
+    <div class="sh">Key queries</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">Bags at risk on a flight</div>
+        <pre id="query-risk"></pre>
+      </div>
+      <div class="card">
+        <div class="card-label">Full bag event history</div>
+        <pre id="query-history"></pre>
+      </div>
+      <div class="card">
+        <div class="card-label">Misconnect count by airport</div>
+        <pre id="query-misconnect"></pre>
+      </div>
+      <div class="card">
+        <div class="card-label">Pending transfers expiring soon</div>
+        <pre id="query-transfer"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="tab-transfers">
+    <div class="sh">Transfer status matrix — live</div>
+    <div class="table-wrap">
+      <table class="matrix" id="transfer-table">
+        <thead>
+          <tr>
+            <th>Bag Tag</th>
+            <th>Passenger</th>
+            <th>From Flight</th>
+            <th>To Flight</th>
+            <th>Location</th>
+            <th>Window (min)</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="transfer-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel" id="tab-alerts">
+    <div class="sh">Active alerts — operations console</div>
+    <div class="alert-filter">
+      <button class="nav-btn active" data-filter="ALL">All</button>
+      <button class="nav-btn" data-filter="MISCONNECT">Misconnect</button>
+      <button class="nav-btn" data-filter="DELAY">Delay</button>
+      <button class="nav-btn" data-filter="RFID">RFID</button>
+      <button class="nav-btn" data-filter="INFO">Info</button>
+    </div>
+    <div id="alerts-list"></div>
+  </div>
+</main>
+
+<script src="src/app.js"></script>
+</body>
+</html>

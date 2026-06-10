@@ -1,0 +1,260 @@
+{
+  "BAGS": {
+    "BOM12345": {
+      "tag": "BOM12345",
+      "flight": "AI302",
+      "route": "BOM → DEL → LHR",
+      "passenger": "Arjun Sharma",
+      "pnr": "ABCD12",
+      "weight": "23 kg",
+      "checkin": "17 May 06:10",
+      "seat": "14C",
+      "currentLoc": "DEL T3 — Transfer Belt 4",
+      "transferFlight": "AI110 → LHR",
+      "window": "85 min",
+      "transferStatus": "PENDING",
+      "eta": "18 May 07:30",
+      "statusClass": "warn",
+      "statusLabel": "Transfer Pending",
+      "timeline": [
+        { "code": "BOM", "label": "Origin", "done": true },
+        { "code": "DEL", "label": "Transit", "done": true, "active": true },
+        { "code": "LHR", "label": "Dest.", "done": false }
+      ],
+      "events": [
+        { "time": "06:12", "type": "CHECK_IN", "loc": "BOM T2 Desk 14", "scanner": "DESK-14" },
+        { "time": "06:28", "type": "SCAN", "loc": "BOM T2 Belt A", "scanner": "RFID-A4" },
+        { "time": "06:41", "type": "SORT", "loc": "BOM BHS Zone 2", "scanner": "AUTO-BHS" },
+        { "time": "08:55", "type": "TRANSFER", "loc": "DEL T3 Belt 4", "scanner": "RFID-T3-07" }
+      ]
+    },
+    "DEL98765": {
+      "tag": "DEL98765",
+      "flight": "6E401",
+      "route": "DEL → BOM → DXB",
+      "passenger": "Priya Menon",
+      "pnr": "XYZ789",
+      "weight": "18 kg",
+      "checkin": "17 May 04:00",
+      "seat": "22A",
+      "currentLoc": "BOM — Baggage Office (Misconnect Hold)",
+      "transferFlight": "EK502 → DXB (MISSED)",
+      "window": "40 min (expired)",
+      "transferStatus": "MISSED",
+      "eta": "Re-routed: EK504 — 18 May 11:00",
+      "statusClass": "err",
+      "statusLabel": "Missed Transfer",
+      "timeline": [
+        { "code": "DEL", "label": "Origin", "done": true },
+        { "code": "BOM", "label": "Transit", "done": true, "active": true, "err": true },
+        { "code": "DXB", "label": "Dest.", "done": false }
+      ],
+      "events": [
+        { "time": "04:05", "type": "CHECK_IN", "loc": "DEL T1 Desk 6", "scanner": "DESK-06" },
+        { "time": "04:20", "type": "SCAN", "loc": "DEL T1 Belt C", "scanner": "RFID-C2" },
+        { "time": "04:38", "type": "SORT", "loc": "DEL BHS Zone 1", "scanner": "AUTO-BHS" },
+        { "time": "06:45", "type": "TRANSFER", "loc": "BOM T2 Belt 9", "scanner": "RFID-T2-09" },
+        { "time": "07:30", "type": "ALERT", "loc": "BOM Baggage Office", "scanner": "SYSTEM" }
+      ]
+    },
+    "HYD44321": {
+      "tag": "HYD44321",
+      "flight": "SG123",
+      "route": "HYD → MUM → SIN",
+      "passenger": "Vikram Rao",
+      "pnr": "PQR456",
+      "weight": "20 kg",
+      "checkin": "17 May 09:30",
+      "seat": "8F",
+      "currentLoc": "MUM — Aircraft 9W220 Hold",
+      "transferFlight": "SQ436 → SIN",
+      "window": "120 min",
+      "transferStatus": "CONFIRMED",
+      "eta": "18 May 06:45",
+      "statusClass": "ok",
+      "statusLabel": "On Time — Loaded",
+      "timeline": [
+        { "code": "HYD", "label": "Origin", "done": true },
+        { "code": "MUM", "label": "Transit", "done": true },
+        { "code": "SIN", "label": "Dest.", "done": false, "active": true }
+      ],
+      "events": [
+        { "time": "09:32", "type": "CHECK_IN", "loc": "HYD T1 Desk 3", "scanner": "DESK-03" },
+        { "time": "09:50", "type": "SCAN", "loc": "HYD T1 Belt B", "scanner": "RFID-B1" },
+        { "time": "10:05", "type": "SORT", "loc": "HYD BHS Zone A", "scanner": "AUTO-BHS" },
+        { "time": "12:10", "type": "TRANSFER", "loc": "MUM T2 Belt 6", "scanner": "RFID-T2-06" },
+        { "time": "12:35", "type": "LOAD", "loc": "MUM Ramp — 9W220", "scanner": "RFID-RAMP-3" }
+      ]
+    },
+    "BLR77889": {
+      "tag": "BLR77889",
+      "flight": "UK814",
+      "route": "BLR → DEL → JFK",
+      "passenger": "Sneha Kapoor",
+      "pnr": "LMN321",
+      "weight": "26 kg",
+      "checkin": "17 May 11:00",
+      "seat": "31B",
+      "currentLoc": "BLR — Conveyor Belt 5 (RFID fail — manual)",
+      "transferFlight": "AI101 → JFK",
+      "window": "95 min",
+      "transferStatus": "AT_RISK",
+      "eta": "18 May 14:20",
+      "statusClass": "warn",
+      "statusLabel": "RFID Failure — Manual",
+      "timeline": [
+        { "code": "BLR", "label": "Origin", "done": true, "active": true },
+        { "code": "DEL", "label": "Transit", "done": false },
+        { "code": "JFK", "label": "Dest.", "done": false }
+      ],
+      "events": [
+        { "time": "11:04", "type": "CHECK_IN", "loc": "BLR T1 Desk 9", "scanner": "DESK-09" },
+        { "time": "11:22", "type": "SCAN", "loc": "BLR T1 Belt 5", "scanner": "MANUAL-BARCODE" },
+        { "time": "11:35", "type": "ALERT", "loc": "BLR BHS Zone 3", "scanner": "SYSTEM" }
+      ]
+    }
+  },
+  "JOURNEY_STEPS": [
+    { "icon": "T", "color": "#00c896", "title": "Check-in & tag creation", "sub": "Unique RFID + barcode tag assigned. Passenger, flight, destination linked in DB.", "badge": "ok", "blabel": "Tag issued", "db": "INSERT bags, INSERT bag_events (CHECK_IN)" },
+    { "icon": "↓", "color": "#4d9fff", "title": "Baggage drop & initial scan", "sub": "Conveyor RFID reader confirms tag. Weight/dimensions logged.", "badge": "ok", "blabel": "Scanned", "db": "INSERT bag_events (SCAN)" },
+    { "icon": "⚙", "color": "#7b5ea7", "title": "Automated sort & routing", "sub": "BHS reads flight info. Routes bag to correct carousel or transfer belt.", "badge": "info", "blabel": "Sorted", "db": "INSERT bag_events (SORT)" },
+    { "icon": "↔", "color": "#f5a623", "title": "Transfer scan at connection", "sub": "RFID gate reads tag. transfer_status: PENDING → CONFIRMED or MISSED.", "badge": "warn", "blabel": "Transfer pending", "db": "UPDATE transfers.status, INSERT bag_events (TRANSFER)" },
+    { "icon": "✓", "color": "#00c896", "title": "Aircraft loading", "sub": "Ramp handler scans into ULD container. Aircraft–bag association written.", "badge": "ok", "blabel": "Loaded", "db": "INSERT bag_events (LOAD)" },
+    { "icon": "★", "color": "#00d4ff", "title": "Arrival & carousel assign", "sub": "Inbound flight lands. Bags assigned to carousel. Passenger notified.", "badge": "info", "blabel": "Arriving", "db": "UPDATE bags.status, NOTIFY passenger" },
+    { "icon": "✓", "color": "#00c896", "title": "Claim & delivery", "sub": "Final scan at carousel confirms pickup. Status set DELIVERED.", "badge": "ok", "blabel": "Delivered", "db": "UPDATE bags.status=DELIVERED, INSERT bag_events (DELIVER)" }
+  ],
+  "SCHEMA_TABLES": [
+    {
+      "name": "bags",
+      "color": "#7b5ea7",
+      "fields": [
+        { "n": "bag_id", "t": "UUID", "pk": true },
+        { "n": "tag_number", "t": "VARCHAR(20)" },
+        { "n": "passenger_id", "t": "UUID", "fk": true },
+        { "n": "flight_id", "t": "UUID", "fk": true },
+        { "n": "weight_kg", "t": "DECIMAL(5,2)" },
+        { "n": "status", "t": "ENUM" },
+        { "n": "carousel", "t": "VARCHAR(10)" },
+        { "n": "created_at", "t": "TIMESTAMP" }
+      ]
+    },
+    {
+      "name": "bag_events",
+      "color": "#4d9fff",
+      "fields": [
+        { "n": "event_id", "t": "UUID", "pk": true },
+        { "n": "bag_id", "t": "UUID", "fk": true },
+        { "n": "event_type", "t": "ENUM" },
+        { "n": "location_code", "t": "VARCHAR(20)" },
+        { "n": "scanner_id", "t": "VARCHAR(20)" },
+        { "n": "event_time", "t": "TIMESTAMP" },
+        { "n": "notes", "t": "TEXT" }
+      ]
+    },
+    {
+      "name": "transfers",
+      "color": "#f5a623",
+      "fields": [
+        { "n": "transfer_id", "t": "UUID", "pk": true },
+        { "n": "bag_id", "t": "UUID", "fk": true },
+        { "n": "from_flight", "t": "VARCHAR(10)" },
+        { "n": "to_flight", "t": "VARCHAR(10)" },
+        { "n": "window_min", "t": "INT" },
+        { "n": "mct_min", "t": "INT" },
+        { "n": "status", "t": "ENUM" },
+        { "n": "updated_at", "t": "TIMESTAMP" }
+      ]
+    },
+    {
+      "name": "flights",
+      "color": "#00c896",
+      "fields": [
+        { "n": "flight_id", "t": "UUID", "pk": true },
+        { "n": "flight_number", "t": "VARCHAR(10)" },
+        { "n": "origin", "t": "CHAR(3)" },
+        { "n": "destination", "t": "CHAR(3)" },
+        { "n": "departure", "t": "TIMESTAMP" },
+        { "n": "arrival", "t": "TIMESTAMP" },
+        { "n": "status", "t": "ENUM" },
+        { "n": "delay_min", "t": "INT" }
+      ]
+    },
+    {
+      "name": "passengers",
+      "color": "#00d4ff",
+      "fields": [
+        { "n": "passenger_id", "t": "UUID", "pk": true },
+        { "n": "name", "t": "VARCHAR(100)" },
+        { "n": "pnr", "t": "VARCHAR(10)" },
+        { "n": "email", "t": "VARCHAR(150)" },
+        { "n": "phone", "t": "VARCHAR(20)" },
+        { "n": "notify_pref", "t": "ENUM" }
+      ]
+    },
+    {
+      "name": "alerts",
+      "color": "#ff4d6d",
+      "fields": [
+        { "n": "alert_id", "t": "UUID", "pk": true },
+        { "n": "bag_id", "t": "UUID", "fk": true },
+        { "n": "alert_type", "t": "ENUM" },
+        { "n": "severity", "t": "ENUM" },
+        { "n": "message", "t": "TEXT" },
+        { "n": "resolved", "t": "BOOL" },
+        { "n": "created_at", "t": "TIMESTAMP" }
+      ]
+    },
+    {
+      "name": "scanners",
+      "color": "#888888",
+      "fields": [
+        { "n": "scanner_id", "t": "VARCHAR(20)", "pk": true },
+        { "n": "location_code", "t": "VARCHAR(20)" },
+        { "n": "type", "t": "ENUM" },
+        { "n": "last_ping", "t": "TIMESTAMP" },
+        { "n": "status", "t": "ENUM" }
+      ]
+    }
+  ],
+  "RELS": [
+    "bags.passenger_id → passengers.passenger_id",
+    "bags.flight_id → flights.flight_id",
+    "bag_events.bag_id → bags.bag_id",
+    "transfers.bag_id → bags.bag_id",
+    "alerts.bag_id → bags.bag_id"
+  ],
+  "TRANSFERS": [
+    { "tag": "BOM12345", "pax": "Arjun Sharma", "from": "AI302", "to": "AI110", "loc": "DEL T3 Belt 4", "win": 85, "status": "PENDING" },
+    { "tag": "DEL98765", "pax": "Priya Menon", "from": "6E401", "to": "EK502", "loc": "BOM Bag Office", "win": 0, "status": "MISSED" },
+    { "tag": "HYD44321", "pax": "Vikram Rao", "from": "SG123", "to": "SQ436", "loc": "MUM Ramp 9W220", "win": 120, "status": "CONFIRMED" },
+    { "tag": "BLR77889", "pax": "Sneha Kapoor", "from": "UK814", "to": "AI101", "loc": "BLR T1 Belt 5", "win": 95, "status": "AT_RISK" },
+    { "tag": "CCU55443", "pax": "Raj Patel", "from": "AI747", "to": "BA018", "loc": "DEL T3 Belt 2", "win": 55, "status": "PENDING" },
+    { "tag": "MAA66102", "pax": "Nisha Iyer", "from": "EK572", "to": "EK6", "loc": "DXB T3 Gates", "win": 210, "status": "CONFIRMED" },
+    { "tag": "AMD39201", "pax": "Karan Shah", "from": "6E321", "to": "AI868", "loc": "BOM T2 Belt 3", "win": 30, "status": "AT_RISK" }
+  ],
+  "ALERTS_DATA": [
+    { "type": "err", "cat": "MISCONNECT", "title": "Missed transfer — DEL98765", "time": "07:32", "body": "Bag missed EK502 BOM→DXB. Window: 40 min, aircraft departed early. Re-routing to EK504 dep 11:00. Passenger Priya Menon notified via SMS. Ground staff dispatched.", "resolved": false },
+    { "type": "warn", "cat": "MISCONNECT", "title": "Transfer at risk — BLR77889", "time": "11:38", "body": "RFID failure at BLR T1 Belt 5. Manual barcode fallback used. Bag identified, re-tagged. Transfer to AI101 DEL→JFK window: 95 min remaining. Monitor.", "resolved": false },
+    { "type": "warn", "cat": "DELAY", "title": "Delay cascade — 6E507", "time": "09:15", "body": "Inbound 6E507 delayed 95 min. 12 connecting bags at risk of misconnect. Transfer window < MCT for 4 bags (tags: CCU55443, AMD39201…). Ground ops pre-alerted.", "resolved": false },
+    { "type": "warn", "cat": "MISCONNECT", "title": "Transfer pending — BOM12345", "time": "08:55", "body": "Bag at DEL T3 Belt 4 awaiting CONFIRMED scan for AI110 to LHR. Window: 85 min remaining. Auto-escalate if no scan in 40 min.", "resolved": false },
+    { "type": "warn", "cat": "DELAY", "title": "Delay threshold breach — AI302", "time": "06:50", "body": "BOM→DEL leg delayed 75 min. 23 bags on connecting flights flagged. Automated passenger notifications queued.", "resolved": false },
+    { "type": "warn", "cat": "RFID", "title": "RFID scan failure — BLR77889", "time": "11:20", "body": "Bag at BLR T1 Belt 5 — RFID tag unreadable. Manual barcode fallback logged. Staff dispatched for re-tagging. Bag located.", "resolved": false },
+    { "type": "info", "cat": "INFO", "title": "Transfer confirmed — HYD44321", "time": "12:35", "body": "Bag loaded onto SQ436 at MUM. Transfer CONFIRMED with 120 min window. ETA SIN 06:45 on 18 May. Passenger Vikram Rao notified.", "resolved": true },
+    { "type": "info", "cat": "INFO", "title": "Delivery complete — MAA66102", "time": "14:10", "body": "Bag collected at DXB Carousel 8. Status: DELIVERED. Passenger Nisha Iyer notified. Record closed.", "resolved": true }
+  ],
+  "FEED_EVENTS": [
+    { "color": "var(--ok)", "time": "14:32", "text": "<span class=\"feed-tag\">HYD44321</span> — CONFIRMED scan at MUM Ramp" },
+    { "color": "var(--err)", "time": "14:28", "text": "<span class=\"feed-tag\">DEL98765</span> — MISSED TRANSFER flagged at BOM" },
+    { "color": "var(--warn)", "time": "14:21", "text": "<span class=\"feed-tag\">BOM12345</span> — PENDING at DEL T3 Belt 4" },
+    { "color": "var(--ok)", "time": "14:18", "text": "<span class=\"feed-tag\">MAA66102</span> — DELIVERED at DXB Carousel 8" },
+    { "color": "var(--warn)", "time": "14:09", "text": "<span class=\"feed-tag\">AMD39201</span> — AT_RISK: 30 min window" },
+    { "color": "var(--err)", "time": "13:58", "text": "<span class=\"feed-tag\">BLR77889</span> — RFID failure, manual fallback" },
+    { "color": "var(--ok)", "time": "13:44", "text": "<span class=\"feed-tag\">CCU55443</span> — SCAN confirmed DEL T3" }
+  ],
+  "QUERIES": {
+    "risk": "SELECT b.tag_number, p.name, t.to_flight, t.window_min FROM bags b JOIN transfers t ON t.bag_id = b.bag_id JOIN passengers p ON p.id = b.passenger_id WHERE t.from_flight = 'AI302' AND t.status = 'PENDING' AND t.window_min < 60 ORDER BY t.window_min ASC;",
+    "history": "SELECT e.event_type, e.location_code, e.scanner_id, e.event_time FROM bag_events e WHERE e.bag_id = :bag_id ORDER BY e.event_time ASC;",
+    "misconnect": "SELECT e.location_code, COUNT(*) AS misconnects FROM alerts a JOIN bag_events e ON e.bag_id = a.bag_id WHERE a.alert_type='MISCONNECT' AND DATE(a.created_at)=CURDATE() GROUP BY e.location_code ORDER BY misconnects DESC;",
+    "transfer": "SELECT t.*, f.departure FROM transfers t JOIN flights f ON f.flight_num = t.to_flight WHERE t.status='PENDING' AND TIMESTAMPDIFF(MINUTE, NOW(), f.departure) < 45 ORDER BY f.departure ASC;"
+  }
+}
